@@ -9,6 +9,8 @@ website:
         text: Overview
       - href: design.qmd
         text: Design
+      - href: results.qmd
+        text: Results
       - href: media.qmd
         text: Media
       - href: team.qmd
