@@ -1,1 +1,54 @@
 /* css styles */
+
+.overview-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.overview-intro > :first-child,
+.overview-intro h2,
+.overview-intro p:last-child {
+  margin: 0;
+}
+
+.overview-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-inline: auto;
+}
+
+.game-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.game-gallery figure {
+  margin: 0;
+}
+
+.game-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.game-gallery figcaption {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .overview-intro,
+  .game-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overview-photo {
+    max-width: 15rem;
+  }
+}

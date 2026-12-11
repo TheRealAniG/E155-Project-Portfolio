@@ -1,3 +1,14 @@
 ---
 title: "Media"
+toc: false
 ---
+
+::: {.game-gallery}
+![Home screen](images/home-screen.webp){fig-alt="DigiKart’s track selection menu with Stepped highlighted."}
+
+![Hairpin](images/hairpin.webp){fig-alt="Hairpin track with a left-side finish line and a tight turn around the center island."}
+
+![Stepped](images/stepped.webp){fig-alt="Stepped track with a right-side finish line and offset turns along the bottom."}
+
+![Chicane](images/chicane.webp){fig-alt="Chicane track with an offset top section and two cars on screen."}
+:::
