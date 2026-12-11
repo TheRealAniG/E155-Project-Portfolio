@@ -3,3 +3,7 @@ title: "Design"
 ---
 
 [View the DigiKart source code on GitHub](https://github.com/TheRealAniG/e155-final-project/tree/main).
+
+## Hardware schematic
+
+![DigiKart hardware schematic showing the controller inputs and VGA output circuitry.](images/hardware-schematic.webp){width="100%" style="background-color: white" fig-alt="Wiring diagram for the STM32 thumb throttle and joystick inputs, and the FPGA resistor networks and sync signals to the DE-15 VGA connector."}
