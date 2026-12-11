@@ -18,3 +18,11 @@ toc: false
 
 ![Chicane](images/chicane.webp){fig-alt="Chicane track with an offset top section and two cars on screen."}
 :::
+
+## Demo video
+
+<div class="ratio ratio-16x9">
+  <iframe src="https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/preview" title="DigiKart gameplay demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+</div>
+
+[Open the demo in Google Drive](https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/view)
