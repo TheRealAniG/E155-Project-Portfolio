@@ -6,9 +6,7 @@ title: "Design"
 
 ## System block diagram
 
-![System block diagram showing the signal path from the player controls to the VGA monitor.](images/system-block-diagram.webp){width="100%" fig-alt="The joystick and throttle feed the MCU, which processes inputs and updates the game state. SPI carries display data to the FPGA for graphics rendering and VGA output."}
-
-The diagram labels SPI at 4 MHz. The final firmware divides the 80 MHz clock by 32 to run SPI at 2.5 MHz. [Firmware configuration](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/main.c)
+![System block diagram showing the signal path from the player controls to the VGA monitor.](images/system-block-diagram.webp){width="100%" fig-alt="The joystick and throttle feed the MCU, which processes inputs and updates the game state. A 2.5 MHz SPI link connects the MCU and FPGA. The FPGA sends RGB through a resistor DAC and sync signals directly to the VGA monitor."}
 
 ## FPGA top-level diagram
 
