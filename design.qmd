@@ -4,6 +4,16 @@ title: "Design"
 
 [View the DigiKart source code on GitHub](https://github.com/TheRealAniG/e155-final-project/tree/main).
 
+## System block diagram
+
+![System block diagram showing the signal path from the player controls to the VGA monitor.](images/system-block-diagram.webp){width="100%" fig-alt="The joystick and throttle feed the MCU, which processes inputs and updates the game state. SPI carries display data to the FPGA for graphics rendering and VGA output."}
+
+The diagram labels SPI at 4 MHz. The final firmware divides the 80 MHz clock by 32 to run SPI at 2.5 MHz. [Firmware configuration](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/main.c)
+
+## FPGA top-level diagram
+
+![FPGA top-level diagram showing the SPI receiver, display state, raster timing, and VGA output.](images/fpga-top-level-diagram.webp){width="100%" fig-alt="The pixel PLL drives VGA timing. The SPI receiver updates display state for the scene and HUD renderers. The VGA output combines the rendered pixels with delayed sync signals."}
+
 ## Hardware schematic
 
 ![DigiKart hardware schematic showing the controller inputs and VGA output circuitry.](images/hardware-schematic.webp){width="100%" style="background-color: white" fig-alt="Wiring diagram for the STM32 thumb throttle and joystick inputs, and the FPGA resistor networks and sync signals to the DE-15 VGA connector."}
