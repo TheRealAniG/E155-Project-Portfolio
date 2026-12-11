@@ -28,7 +28,7 @@ Anirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent seve
 
 Thiven Anderson is a senior engineering major at Harvey Mudd College. He is particularly interested in embedded systems, electrical design, and controls. He enjoys building things that bring hardware and software together. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.
 
-[GitHub](https://github.com/thivenanderson){.report-button aria-label="Thiven Anderson on GitHub"} [LinkedIn](https://www.linkedin.com/in/thiven-anderson-8b97b328b/){.report-link aria-label="Thiven Anderson on LinkedIn"} [Portfolio](https://thivenanderson.github.io/E155-Portfolio/){.report-link aria-label="Thiven Anderson’s E155 portfolio"}
+[GitHub](https://github.com/thivenanderson){.report-button aria-label="Thiven Anderson on GitHub"} [LinkedIn](https://www.linkedin.com/in/thiven-anderson-8b97b328b/){.report-link aria-label="Thiven Anderson on LinkedIn"}
 :::
 
 ::::
