@@ -4,7 +4,7 @@ title: "Results"
 
 ## Gameplay
 
-During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. After a valid lap, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. [Watch the gameplay demo](media.qmd#demo-video)
+During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. [Watch the gameplay demo](media.qmd#demo-video)
 
 ## Specification tracking
 
@@ -22,6 +22,34 @@ During checkoff, players completed timed laps on all three tracks. Steering, thr
 | Lap timer | Display tenths of a second and keep error within 0.2 s over 60 s | The MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s. |
 | Leaderboard | Rank the three fastest laps | We chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits. |
 
+## MCU timing and vehicle motion
+
+Across 60,000 gameplay updates, the MCU missed zero updates. The slowest physics calculation took **26.59 µs**, about 5.3% of its 500 µs budget. The firmware sends a display update roughly every 16 ms, and the monitor begins a new frame about every 17.5 ms. The physics measurement covers only one part of the delay a player experiences between moving the joystick and seeing the car turn.
+
+We checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. Both distance errors fell within the 1% target.
+
+| Simulation check | Expected | Simulated | Relative error |
+| --- | ---: | ---: | ---: |
+| Distance after one second at full throttle | 50.000 px | 50.050 px | 0.10% |
+| Speed after one second at full throttle | 100.000 px/s | 99.999 px/s | 0.001% |
+| Braking distance | 70.313 px | 70.219 px | 0.13% |
+
+## FPGA simulation waveforms
+
+These Questa captures follow two events in the FPGA top-level testbench, from starting the pixel clock to accepting a track selection. [Top-level testbench](https://github.com/TheRealAniG/e155-final-project/blob/4ccd30057811103e6ff5e11ef49f04644ff2b9a8/FPGA/tb/tb_fpga_top.sv)
+
+### Pixel clock startup
+
+The PLL doubles the 12 MHz reference clock to produce the 24 MHz pixel clock. The pixel logic stays in reset until the PLL reports lock and two rising pixel-clock edges have passed. The first vertical-blanking pulse then advances the demo car by four pixels.
+
+![After `pll_locked` rises, `reset_pix_n` goes high to release reset. At the end of the first `vblank_tick`, `demo_x` advances from 0x060 to 0x064.](images/pll-startup.png){width="100%" fig-alt="Questa startup trace showing two pixel-clock cycles per reference cycle, followed by PLL lock, reset release, and a four-pixel position update."}
+
+### SPI track selection
+
+The testbench sends menu slot 1 over SPI. The last two bytes, `0xC6` and `0x5C`, form the packet’s CRC. Once chip select goes high and the received CRC matches the FPGA’s calculation, the receiver accepts the command. The FPGA holds the selection until vertical blanking so the menu highlight can change between frames.
+
+![The calculated and received CRCs both reach 0xC65C. The `command_valid` pulse is followed by `pending_menu_slot` changing from 0 to 1.](images/spi-menu-command.png){width="100%" fig-alt="Questa trace showing the final SPI byte-valid pulses, matching CRC registers, and the pending menu slot updating after chip select rises."}
+
 ## VGA sync timing
 
 The FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Dividing the pixel clock by 800 gives the horizontal line rate. Dividing that rate by 525 gives the vertical refresh rate. The scope traces below confirm both values.
@@ -34,3 +62,7 @@ The FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame
 ![Horizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz.](images/hsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low horizontal sync pulses and a frequency readout of 29.999 kHz."}
 
 ![Vertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz.](images/vsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low vertical sync pulses and a frequency readout of 57.140 Hz."}
+
+## FPGA resource use
+
+The Lattice Radiant mapping report for the iCE40UP5K shows that the game used 4,889 of 5,280 four-input lookup tables (93%) and all eight DSP blocks. It used 2,049 of 5,280 slice registers, 10 of 30 embedded block RAMs, and one of four single-port RAM blocks. The routed design met its 24 MHz pixel-clock constraint with a reported minimum period of 41.422 ns against a 41.666 ns budget.
