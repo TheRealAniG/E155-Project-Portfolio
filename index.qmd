@@ -9,6 +9,6 @@ toc: false
 ::: {.overview-abstract}
 ## Abstract
 
-DigiKart is a top-down time-trial racing game developed for Harvey Mudd College’s E155 Microprocessors course. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.
+DigiKart is a 2D time-trial racing game developed by Anirudh Gupta and Thiven Anderson for the E155 Microprocessors course final project. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.
 :::
 :::
