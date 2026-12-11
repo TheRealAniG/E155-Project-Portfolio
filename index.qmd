@@ -1,7 +1,5 @@
 ---
-title: "E155 Project Portfolio"
+title: "DigiKart"
 ---
 
-This is a Quarto website.
-
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+DigiKart is an FPGA and microcontroller racing game built for Harvey Mudd College’s E155 Microprocessors course.

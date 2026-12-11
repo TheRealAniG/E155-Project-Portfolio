@@ -6,8 +6,13 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Home
-      - about.qmd
+        text: Overview
+      - href: design.qmd
+        text: Design
+      - href: media.qmd
+        text: Media
+      - href: team.qmd
+        text: Team
 
 format:
   html:
