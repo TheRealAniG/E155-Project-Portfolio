@@ -5,9 +5,9 @@ toc: false
 
 ## Demo video
 
-<div class="ratio ratio-16x9">
-  <iframe src="https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/preview" title="DigiKart gameplay demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
-</div>
+```{=html}
+<iframe style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: min(260px, 68vh); max-height: min(640px, 68vh); border: 0;" src="https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/preview" title="DigiKart gameplay demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+```
 
 [Open the demo in Google Drive](https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/view)
 
