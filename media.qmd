@@ -3,7 +3,13 @@ title: "Media"
 toc: false
 ---
 
+![Overall setup](images/overall-setup.webp){fig-alt="DigiKart running on a VGA monitor with the control box and electronics on the lab bench."}
+
 ::: {.game-gallery}
+![Hardware](images/hardware.webp){fig-alt="The E155 development board with the MCU and FPGA connected to the breadboard circuitry and VGA cable."}
+
+![Control box](images/control-box.webp){fig-alt="The cardboard control box with the throttle on the left and the joystick on the right."}
+
 ![Home screen](images/home-screen.webp){fig-alt="DigiKart’s track selection menu with Stepped highlighted."}
 
 ![Hairpin](images/hairpin.webp){fig-alt="Hairpin track with a left-side finish line and a tight turn around the center island."}
