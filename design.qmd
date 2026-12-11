@@ -8,7 +8,21 @@ title: "Design"
 
 ![System block diagram showing the signal path from the player controls to the VGA monitor.](images/system-block-diagram.webp){width="100%" fig-alt="The joystick and throttle feed the MCU, which processes inputs and updates the game state. A 2.5 MHz SPI link connects the MCU and FPGA. The FPGA sends RGB through a resistor DAC and sync signals directly to the VGA monitor."}
 
-## FPGA top-level diagram
+## MCU design overview
+
+The STM32 runs the game state machine. On the title screen, the joystick moves the track selection, SW2 confirms a selection, and SW3 returns to the selector during play. During a race, the firmware reads the controls and updates steering, acceleration, and braking every 1 ms. Track tiles set speed limits for different surfaces, and the collision check stops the car at walls. [Game loop](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/RaceGame.c) · [Vehicle physics](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/VehiclePhysics.c)
+
+Crossing the start/finish line in the course direction starts the lap timer. The firmware accepts checkpoints in order and records the lap at the next valid finish crossing. It compares checkpoint times with the best lap and records the car’s position and heading so that later attempts can show a ghost of the fastest lap. [Track and checkpoint definitions](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/RaceMap.c) · [Ghost recording and replay](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/GhostLap.c)
+
+The MCU uploads the chosen track as an 80 × 60 grid of 8 × 8-pixel tiles, along with its start position and checkpoint geometry. The 2.5 MHz SPI link uses A6 packets with CRC-16 and A7 replies for upload status. During gameplay, the MCU sends a 48-byte display payload roughly every 16 ms with the player and ghost poses, lap times, and split information. [Packet encoder](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/FpgaLink.c) · [Map transfer](https://github.com/TheRealAniG/e155-final-project/blob/main/MCU/src/MapTransfer.c)
+
+## FPGA design overview
+
+The iCE40UP5K receives SPI packets, checks their CRC, and stores uploaded track tiles in on-chip RAM. The map controller verifies the stored tiles before making the map available to the renderer. The display state changes at vertical blanking so the track and car positions stay consistent across each frame. [SPI receiver](https://github.com/TheRealAniG/e155-final-project/blob/main/FPGA/rtl/spi_game_receiver.sv) · [Map upload controller](https://github.com/TheRealAniG/e155-final-project/blob/main/FPGA/rtl/map_upload_controller.sv)
+
+The VGA timing logic uses a 24 MHz pixel clock to scan an 800 × 525 frame with a 640 × 480 visible region. At each visible pixel, the scene renderer combines the track, checkpoint markings, and rotated player and ghost sprites. The heads-up display adds the track menu or race timing. The top-level module delays the sync signals to match the four-stage rendering pipeline and sends four bits per RGB channel to the external VGA resistor DAC. [Scene renderer](https://github.com/TheRealAniG/e155-final-project/blob/main/FPGA/rtl/race_scene.sv) · [HUD](https://github.com/TheRealAniG/e155-final-project/blob/main/FPGA/rtl/race_time_hud.sv) · [FPGA top level](https://github.com/TheRealAniG/e155-final-project/blob/main/FPGA/rtl/fpga_top.sv)
+
+### FPGA top-level diagram
 
 ![FPGA top-level diagram showing the SPI receiver, display state, raster timing, and VGA output.](images/fpga-top-level-diagram.webp){width="100%" fig-alt="The pixel PLL drives VGA timing. The SPI receiver updates display state for the scene and HUD renderers. The VGA output combines the rendered pixels with delayed sync signals."}
 
