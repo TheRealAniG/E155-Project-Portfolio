@@ -94,3 +94,62 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Colors follow the green infield and pale track edge on the title screen. */
+:root {
+  --track-green: #135346;
+  --track-line: #cbdad2;
+}
+body { color: #23332e; }
+.navbar-brand { font-weight: 750; letter-spacing: -.035em; }
+.navbar .nav-link.active { box-shadow: inset 0 -2px #f1ca69; }
+main h1, main h2, main h3 { color: #123c33; }
+main h1 { letter-spacing: -.035em; font-weight: 720; }
+main h2 { letter-spacing: -.02em; border-color: var(--track-line); }
+main a { color: var(--track-green); text-underline-offset: .17em; }
+main a:hover { color: #082e26; }
+.overview-intro {
+  background: #f0f5ef;
+  border: 1px solid var(--track-line);
+  border-radius: 1rem;
+  padding: clamp(1.1rem, 3vw, 2.2rem);
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+}
+.overview-abstract h2 { border: 0; padding: 0; }
+.overview-photo { border: 4px solid white; }
+.report-button, .report-link { display: inline-block; font-weight: 600; }
+.report-button {
+  background: var(--track-green);
+  color: white;
+  padding: .45rem .9rem;
+  border-radius: .35rem;
+  text-decoration: none;
+}
+.report-button:hover, .report-button:focus-visible { background: #0c382f; color: white; }
+.report-link { margin: .5rem; }
+main .table thead th { color: #103e34; background: #e6efe8; }
+main .table tbody tr:nth-child(even) td { background: #f5f8f5; }
+main .table :is(td, th) { padding: .65rem .75rem; vertical-align: top; }
+.demo-player {
+  display: block;
+  width: min(100%, 120vh);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  background: #17241e;
+}
+.game-gallery img { border-radius: .45rem; }
+.team-member p { text-align: left; }
+.team-member p:last-child { text-align: center; }
+@media (max-width: 720px) {
+  .overview-intro { grid-template-columns: 1fr; }
+  .overview-photo { max-width: 12rem; }
+  main .table :is(td, th) { padding: .45rem .35rem; }
+}
+
+.gslide-image img[src$="hardware-schematic.webp"] { background: white; }
+@media (max-width: 640px) {
+  .bom-table { overflow-x: auto; }
+  .bom-table table { min-width: 32rem; }
+}

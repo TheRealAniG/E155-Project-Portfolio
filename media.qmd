@@ -6,19 +6,21 @@ toc: false
 ## Demo video
 
 ```{=html}
-<iframe style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: min(260px, 68vh); max-height: min(640px, 68vh); border: 0;" src="https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/preview" title="DigiKart gameplay demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+<iframe class="demo-player" src="https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/preview" title="DigiKart gameplay demo" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
 ```
 
 [Open the demo in Google Drive](https://drive.google.com/file/d/1QlmC4l_qDtUWVDelbHY8oV1P1PY31k13/view)
 
-![Overall setup](images/overall-setup.webp){fig-alt="DigiKart running on a VGA monitor with the control box and electronics on the lab bench."}
+## Finished game
+
+![Overall setup — the track selector on the VGA monitor, with the controller and electronics on the bench.](images/overall-setup.webp){fig-alt="DigiKart running on a VGA monitor with the control box and electronics on the lab bench."}
 
 ::: {.game-gallery}
-![Hardware](images/hardware.webp){fig-alt="The E155 development board with the MCU and FPGA connected to the breadboard circuitry and VGA cable."}
+![Hardware — the development board, breadboard, and VGA connection.](images/hardware.webp){fig-alt="The E155 development board with the MCU and FPGA connected to the breadboard circuitry and VGA cable."}
 
-![Control box](images/control-box.webp){fig-alt="The cardboard control box with the throttle on the left and the joystick on the right."}
+![Control box — thumb throttle on the left and steering joystick on the right.](images/control-box.webp){fig-alt="The cardboard control box with the throttle on the left and the joystick on the right."}
 
-![Home screen](images/home-screen.webp){fig-alt="DigiKart’s track selection menu with Stepped highlighted."}
+![Home screen — Stepped is highlighted in the track selector.](images/home-screen.webp){fig-alt="DigiKart’s track selection menu with Stepped highlighted."}
 
 ![Hairpin](images/hairpin.webp){fig-alt="Hairpin track with a left-side finish line and a tight turn around the center island."}
 

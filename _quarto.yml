@@ -2,8 +2,11 @@ project:
   type: website
 
 website:
-  title: "E155 Project Portfolio"
+  title: "DigiKart"
+  description: "A joystick-controlled time-trial racing game built for Harvey Mudd College’s E155 Microprocessors course."
   navbar:
+    background: "#103e34"
+    foreground: "#ffffff"
     left:
       - href: index.qmd
         text: Overview
@@ -21,6 +24,7 @@ format:
     theme:
       - cosmo
       - brand
+    lightbox: true
     css: styles.css
     toc: true
 

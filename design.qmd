@@ -2,7 +2,7 @@
 title: "Design"
 ---
 
-[View the DigiKart source code on GitHub](https://github.com/TheRealAniG/e155-final-project/tree/main).
+The STM32 calculates what happens on the track. The FPGA turns that game state into a picture, drawing each pixel as the monitor scans across the screen. [Browse the firmware and FPGA source](https://github.com/TheRealAniG/e155-final-project/tree/main)
 
 ## System block diagram
 
@@ -30,6 +30,8 @@ The VGA timing logic uses a 24 MHz pixel clock to scan an 800 × 525 frame with 
 
 ![DigiKart hardware schematic showing the controller inputs and VGA output circuitry.](images/hardware-schematic.webp){width="100%" style="background-color: white" fig-alt="Wiring diagram for the STM32 thumb throttle and joystick inputs, and the FPGA resistor networks and sync signals to the DE-15 VGA connector."}
 
+The schematic shows the off-board wiring. The MCU and FPGA connect through the E155 development board. [Development board schematic (PDF)](https://hmc-e155.github.io/assets/doc/E155%20FA22%20Development%20Board%20Schematic.pdf)
+
 ## New hardware
 
 **Player controls.** A two-axis analog joystick and a thumb throttle are mounted in the control box. The joystick’s horizontal axis steers the car and selects tracks from the menu. Pressing the joystick closes an active-low brake switch. The thumb throttle sets acceleration. A resistor divider scales the throttle signal before it reaches the STM32, and a 1 µF capacitor filters the ADC input.
@@ -42,7 +44,8 @@ The VGA timing logic uses a 24 MHz pixel clock to scan an 800 × 525 frame with 
 
 The proposal estimated **\$22.45 in new purchases**, before tax and shipping. The MCU and FPGA were already available. The monitor, cable, and miscellaneous electronics came from the stockroom, and the enclosure and mounting materials were fabricated or sourced from available supplies.
 
-| Component | Quantity | Purpose | Estimated cost (USD) |
+::: {.bom-table}
+| Component | Qty. | Purpose | Cost (USD) |
 | --- | :---: | --- | ---: |
 | STM32L432KC microcontroller | 1 | Samples controls and runs vehicle physics and lap timing | \$0.00 |
 | iCE40UP5K FPGA | 1 | Renders the game and generates VGA timing | \$0.00 |
@@ -53,6 +56,8 @@ The proposal estimated **\$22.45 in new purchases**, before tax and shipping. Th
 | VGA cable | 1 | Carries RGB and sync signals to the monitor | \$0.00 |
 | Miscellaneous electronic components | As needed | Resistor DAC, input conditioning, and wiring | \$0.00 |
 | Enclosure and mounting materials | As needed | Mount and house the controls | \$0.00 |
+
+:::
 
 ## References
 

@@ -10,5 +10,13 @@ toc: false
 ## Abstract
 
 DigiKart is a 2D time-trial racing game developed by Anirudh Gupta and Thiven Anderson for the E155 Microprocessors course final project. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.
+
+[Watch the demo](media.qmd#demo-video){.report-button} [Explore the design](design.qmd){.report-link}
 :::
 :::
+
+## How to play
+
+1. **Choose a track.** Move the joystick left or right to select Hairpin, Stepped, or Chicane. Press SW2 to load the track.
+2. **Drive a lap.** Squeeze the throttle to accelerate, steer with the joystick, and press the joystick to brake. Cross the checkered line to start the timer, pass the striped checkpoints in order, then cross the finish in the race direction.
+3. **Race your ghost.** On the next lap, the ghost replays your fastest run. Checkpoint splits show how far ahead or behind you are. Press SW2 to retry or SW3 to choose another track.

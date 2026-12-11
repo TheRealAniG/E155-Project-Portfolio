@@ -14,11 +14,11 @@ toc: false
 
 <img class="team-photo" src="images/anirudh-gupta.webp" alt="Anirudh Gupta outdoors in front of a forest">
 
-[LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){aria-label="Anirudh Gupta on LinkedIn"}
-
 Anirudh studies engineering at Harvey Mudd College. He found Microprocessor Systems his most challenging and rewarding course at Mudd. Building DigiKart taught him how embedded software and digital hardware work together, and he looks forward to applying those skills in his career.
 
 Anirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In his free time, he enjoys tennis, movies and TV shows, music, and trying new foods.
+
+[LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){.report-button aria-label="Anirudh Gupta on LinkedIn"}
 :::
 
 ::: {.team-member}
@@ -26,9 +26,9 @@ Anirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent seve
 
 <img class="team-photo" src="images/headshot_2026.jpg" alt="Thiven Anderson">
 
-[GitHub](https://github.com/thivenanderson) | [Website](https://thivenanderson.github.io/E155-Portfolio/)
-
 Thiven Anderson is a senior engineering major at Harvey Mudd College. He is particularly interested in embedded systems, electrical design, and controls. He enjoys building things that bring hardware and software together. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.
+
+[GitHub](https://github.com/thivenanderson){.report-button aria-label="Thiven Anderson on GitHub"} [Portfolio](https://thivenanderson.github.io/E155-Portfolio/){.report-link aria-label="Thiven Anderson’s E155 portfolio"}
 :::
 
 ::::

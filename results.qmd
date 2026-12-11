@@ -4,37 +4,33 @@ title: "Results"
 
 ## Gameplay
 
-DigiKart played smoothly on all three tracks during checkoff. The steering, throttle, and brake felt responsive, and the VGA image stayed stable. The game recorded valid laps and used a ghost car and checkpoint splits to help players compare each attempt with their best lap.
+During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. After a valid lap, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. [Watch the gameplay demo](media.qmd#demo-video)
 
 ## Specification tracking
 
 | Feature | Proposal target | Result |
 | --- | --- | --- |
 | VGA display | 640 × 480 at about 60 frames/s | Stable 640 × 480 output at **57.140 Hz**. See [VGA sync timing](#vga-sync-timing). |
-| Graphics | Track, 32 × 32 car with eight headings, lap counter, timer, and top three times | The display shows the track, a 32 × 32 sprite that follows the computed heading, and the lap timer. The final HUD uses the last and best lap times and checkpoint splits, with a best-lap ghost. |
-| Input sampling | Read both joystick axes and the throttle at 1 kHz | TIM6 triggers a three-channel ADC scan every 1 ms. DMA stores the readings. |
-| Physics update rate | Update at 1 kHz, within 0.5 ms per update, with no missed updates | Across 60,000 gameplay updates, the maximum calculation time was **26.59 µs**, with **zero missed updates**. |
-| Responsiveness | Show a visible response within 50 ms in each of 20 trials | No perceptible delay in more than 20 trials. The estimated average was **27 ms**. Per-trial latency was not recorded. |
-| Vehicle motion | Steer, accelerate, slow to a stop when the throttle is released, and enforce a speed limit in every direction | The joystick turns the car and the throttle controls acceleration. Releasing the throttle slows the car, and pressing the joystick brakes it. The speed limit applies at every heading. |
-| Physics accuracy | Keep position and speed errors within 1% of full scale in one-second straight-line tests | Full throttle from rest produced **50.050 px** and **99.999 px/s**, compared with **50.000 px** and **100.000 px/s** analytically. Braking from top speed stopped the car after **70.219 px**, compared with **70.313 px** analytically. |
-| Wall collisions | Prevent wall and corner pass-through and cut speed by at least half on impact | The MCU tests a 12 × 12-pixel car footprint against wall tiles. A collision restores the last valid position and sets speed to zero. |
-| Lap validation | Record a lap only after all checkpoints and a finish crossing | The game accepts checkpoints in order and checks the direction of each crossing. A valid finish records the lap and returns the car to its starting position. |
-| Lap timer | Display time to 0.1 s and keep error within 0.2 s over 60 s | The timer advances in 1 ms steps and the HUD displays **0.01 s** increments. Error over 60 s was not quantified in the checkoff report. |
-| Leaderboard | Rank the three fastest laps | The final display shows the last and best times. Players race the best-lap ghost and compare checkpoint splits against it. |
+| Graphics | Draw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times | The track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below. |
+| Input sampling | Sample both joystick axes and the throttle at 1 kHz | Every 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings. |
+| Physics update rate | Update at 1 kHz, finish each calculation within 0.5 ms, and miss no updates | Across **60,000 updates**, the longest calculation took **26.59 µs**. No updates were missed. |
+| Responsiveness | Show a visible response within 50 ms in each of 20 trials | Players perceived no delay in more than 20 trials. Average latency was estimated at **27 ms**. Individual response times were not measured. |
+| Vehicle motion | Steer, accelerate, coast to a stop, and enforce a speed limit in every direction | The joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading. |
+| Physics accuracy | Keep position and speed errors within 1% of full scale in one-second straight-line tests | From rest, the simulation reached **50.050 px** and **99.999 px/s** (predicted: 50.000 px and 100.000 px/s). Braking from top speed took **70.219 px** (predicted: 70.313 px). |
+| Wall collisions | Block travel through walls and corners and reduce speed by at least half on impact | When the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero. |
+| Lap validation | Count a lap only after all checkpoints and a finish crossing | The game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position. |
+| Lap timer | Display tenths of a second and keep error within 0.2 s over 60 s | The MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s. |
+| Leaderboard | Rank the three fastest laps | We chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits. |
 
 ## VGA sync timing
 
-The FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Both oscilloscope measurements agree with the nominal timing.
+The FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Dividing the pixel clock by 800 gives the horizontal line rate. Dividing that rate by 525 gives the vertical refresh rate. The scope traces below confirm both values.
 
 | Signal | Nominal | Measured |
 | --- | ---: | ---: |
 | HSYNC (line rate) | 30.00 kHz | 29.999 kHz |
 | VSYNC (frame rate) | 57.14 Hz | 57.140 Hz |
 
-### HSYNC
+![Horizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz.](images/hsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low horizontal sync pulses and a frequency readout of 29.999 kHz."}
 
-![HSYNC oscilloscope capture showing a measured frequency of 29.999 kHz.](images/hsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low horizontal sync pulses and a frequency readout of 29.999 kHz."}
-
-### VSYNC
-
-![VSYNC oscilloscope capture showing a measured frequency of 57.140 Hz.](images/vsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low vertical sync pulses and a frequency readout of 57.140 Hz."}
+![Vertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz.](images/vsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low vertical sync pulses and a frequency readout of 57.140 Hz."}
