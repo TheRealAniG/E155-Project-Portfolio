@@ -22,3 +22,7 @@ I played for the Claremont-Mudd-Scripps men’s tennis team and spent several su
 ::::
 
 ## Thiven Anderson
+
+## Acknowledgments
+
+We’d like to thank Professors Spencer and Brake for their guidance and encouragement throughout the course. We’re grateful to Xavier Walter and Jacob Staimpel for helping us along the way, and to our TAs and fellow classmates for their support throughout the semester.
