@@ -2,6 +2,10 @@
 title: "Results"
 ---
 
+## Gameplay
+
+In playtesting, DigiKart ran smoothly on all three tracks. The joystick, thumb throttle, and brake gave players control through tight corners, and the VGA display remained stable during races. The game recorded valid laps and replayed the fastest lap as a ghost. Checkpoint splits showed players where they were gaining or losing time against their best lap.
+
 ## VGA sync timing
 
 The FPGA uses a 24 MHz pixel clock, with 800 pixel clocks per line and 525 lines per frame. The nominal frequencies below come from dividing the pixel clock by the total clocks per line and per frame.
