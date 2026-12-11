@@ -140,8 +140,17 @@ main .table :is(td, th) { padding: .65rem .75rem; vertical-align: top; }
   background: #17241e;
 }
 .game-gallery img { border-radius: .45rem; }
-.team-member p { text-align: left; }
-.team-member p:last-child { text-align: center; }
+.team-member { display: flex; flex-direction: column; }
+.team-member p { width: 100%; text-align: left; }
+.team-member p:last-child {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: auto;
+  text-align: center;
+}
+.team-member .report-button { min-width: 6rem; border-radius: 999px; }
 @media (max-width: 720px) {
   .overview-intro { grid-template-columns: 1fr; }
   .overview-photo { max-width: 12rem; }
