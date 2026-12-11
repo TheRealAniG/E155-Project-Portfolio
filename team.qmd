@@ -28,9 +28,7 @@ Anirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent seve
 
 [GitHub](https://github.com/thivenanderson) | [Website](https://thivenanderson.github.io/E155-Portfolio/)
 
-Thiven studies engineering at Harvey Mudd College and enjoys building things that bring hardware and software together. For their Microprocessor Systems class, he and Anirudh built DigiKart, a racing game where players steer with a joystick and try to beat their fastest lap.
-
-Through Harvey Mudd’s Engineering Clinic, Thiven worked on a camera-guided system that helps align two panels for Blue Origin. For Earthia Bio, he helped build a system to monitor conditions in several reactors and control their pumps. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.
+Thiven Anderson is a senior engineering major at Harvey Mudd College. He is particularly interested in embedded systems, electrical design, and controls. He enjoys building things that bring hardware and software together. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.
 :::
 
 ::::
