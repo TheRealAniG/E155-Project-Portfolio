@@ -1,6 +1,24 @@
 ---
 title: "Team"
+toc: false
 ---
 
-- Anirudh Gupta
-- Thiven Anderson
+## Anirudh Gupta
+
+:::: {.row .align-items-start .g-4}
+
+::: {.col-md-4}
+![](images/anirudh-gupta.webp){.rounded width="100%" fig-alt="Anirudh Gupta outdoors in front of a forest."}
+:::
+
+::: {.col-md-8}
+I’m an engineering major at Harvey Mudd College. MicroPs was the most challenging and rewarding course I’ve taken at Mudd. Building DigiKart taught me how embedded software and digital hardware work together, and I’m looking forward to applying those skills in my career.
+
+I played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In my free time, I enjoy playing tennis, watching movies and TV shows, listening to music, and trying new foods. Thanks for checking out our project!
+
+[LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){.btn .btn-outline-primary aria-label="Anirudh Gupta on LinkedIn"}
+:::
+
+::::
+
+## Thiven Anderson
