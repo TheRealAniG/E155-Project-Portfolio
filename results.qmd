@@ -6,6 +6,24 @@ title: "Results"
 
 In playtesting, DigiKart ran smoothly on all three tracks. The joystick, thumb throttle, and brake gave players control through tight corners, and the VGA display remained stable during races. The game recorded valid laps and replayed the fastest lap as a ghost. Checkpoint splits showed players where they were gaining or losing time against their best lap.
 
+## Specification tracking
+
+We compared the finished game with the original proposal using oscilloscope captures, firmware timing measurements, physics simulations, and playtesting.
+
+| Feature | Proposal target | Outcome | Checkoff evidence |
+| --- | --- | --- | --- |
+| VGA display | 640 × 480 at approximately 60 frames/s | Met | The display was stable at 640 × 480. The measured vertical refresh was 57.140 Hz. See [VGA sync timing](#vga-sync-timing). |
+| Graphics | Racetrack, 32 × 32 car with eight headings, lap count, lap timer, and three best times | Partially met | The FPGA draws the track, a 32 × 32 car sprite rotated to the computed heading, and the lap timer. The final HUD shows the last and best lap times and checkpoint splits, with a best-lap ghost. The lap counter and top-three display were omitted. |
+| Input sampling | Sample both joystick axes and throttle at 1 kHz | Met | TIM6 triggers a three-channel ADC scan every 1 ms. DMA stores each scan in memory. |
+| Physics update rate | Update at 1 kHz, finish each calculation within 0.5 ms, and miss no updates | Met in test | Across 60,000 gameplay updates, the longest calculation took 26.59 µs and zero updates were missed. |
+| Responsiveness | Show a visible response within 50 ms in each of 20 trials | Timing unverified | Players noticed no delay in more than 20 trials. Average response was estimated at 27 ms. Individual trial latencies were not measured. |
+| Vehicle motion | Steer with the joystick, accelerate with the throttle, slow to a stop on release, and enforce a top speed | Met | Joystick X turns the car. Releasing the throttle slows it at a fixed rate, and pressing the joystick applies the brake. The speed cap also applies on diagonal headings. |
+| Physics accuracy | Stay within 1% of the expected position and speed in one-second straight-line tests | Met in simulation | From rest, full throttle produced 50.050 px and 99.999 px/s versus 50.000 px and 100.000 px/s analytically. Braking produced a stopping distance of 70.219 px versus 70.313 px analytically. |
+| Wall collisions | Prevent wall and corner pass-through and reduce speed by at least half on impact | Met in playtesting | The MCU checks a 12 × 12-pixel footprint against wall tiles. On impact it restores the previous position and sets the speed to zero. |
+| Lap validation | Count a lap only after completing all checkpoints and crossing the finish | Met | A valid finish requires crossing every checkpoint in order and in the correct direction. A completed lap records the time and returns the car to its spawn point for another attempt. |
+| Lap timer | Display tenths of a second and stay within 0.2 s over 60 s | Display precision met | The timer advances in 1 ms steps and the HUD displays hundredths of a second. The checkoff report does not include a quantified 60-second drift measurement. |
+| Leaderboard | Display the three fastest laps in order | Changed | The final time-trial mode displays the last and best laps. A ghost replays the best lap, and the HUD compares later checkpoint splits against it. |
+
 ## VGA sync timing
 
 The FPGA uses a 24 MHz pixel clock, with 800 pixel clocks per line and 525 lines per frame. The nominal frequencies below come from dividing the pixel clock by the total clocks per line and per frame.
