@@ -1,27 +1,41 @@
 ---
-title: "Team"
+pagetitle: "About the Team"
 toc: false
 ---
 
+::::: {.team-page}
+
+# About the Team {.team-title}
+
+:::: {.team-grid}
+
+::: {.team-member}
 ## Anirudh Gupta
 
-:::: {.row .align-items-start .g-4}
+<img class="team-photo" src="images/anirudh-gupta.webp" alt="Anirudh Gupta outdoors in front of a forest">
 
-::: {.col-md-4}
-![](images/anirudh-gupta.webp){.rounded width="100%" fig-alt="Anirudh Gupta outdoors in front of a forest."}
+[LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){aria-label="Anirudh Gupta on LinkedIn"}
+
+Anirudh studies engineering at Harvey Mudd College. He found Microprocessor Systems his most challenging and rewarding course at Mudd. Building DigiKart taught him how embedded software and digital hardware work together, and he looks forward to applying those skills in his career.
+
+Anirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In his free time, he enjoys tennis, movies and TV shows, music, and trying new foods.
 :::
 
-::: {.col-md-8}
-I’m an engineering major at Harvey Mudd College. MicroPs was the most challenging and rewarding course I’ve taken at Mudd. Building DigiKart taught me how embedded software and digital hardware work together, and I’m looking forward to applying those skills in my career.
+::: {.team-member}
+## Thiven Anderson
 
-I played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In my free time, I enjoy playing tennis, watching movies and TV shows, listening to music, and trying new foods. Thanks for checking out our project!
+<img class="team-photo" src="images/headshot_2026.jpg" alt="Thiven Anderson">
 
-[LinkedIn](https://www.linkedin.com/in/anirudhgupta2/){.btn .btn-outline-primary aria-label="Anirudh Gupta on LinkedIn"}
+[GitHub](https://github.com/thivenanderson) | [Website](https://thivenanderson.github.io/E155-Portfolio/)
+
+Thiven studies engineering at Harvey Mudd College and enjoys building things that bring hardware and software together. For their Microprocessor Systems class, he and Anirudh built DigiKart, a racing game where players steer with a joystick and try to beat their fastest lap.
+
+Through Harvey Mudd’s Engineering Clinic, Thiven worked on a camera-guided system that helps align two panels for Blue Origin. For Earthia Bio, he helped build a system to monitor conditions in several reactors and control their pumps. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.
 :::
 
 ::::
 
-## Thiven Anderson
+:::::
 
 ## Acknowledgments
 
