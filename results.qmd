@@ -8,19 +8,19 @@ DigiKart played smoothly on all three tracks during checkoff. The steering, thro
 
 ## Specification tracking
 
-| Feature | Proposal target | Outcome | Result |
-| --- | --- | --- | --- |
-| VGA display | 640 × 480 at about 60 frames/s | Met | Stable 640 × 480 output at **57.140 Hz**. See [VGA sync timing](#vga-sync-timing). |
-| Graphics | Track, 32 × 32 car with eight headings, lap counter, timer, and top three times | Partially met | The display shows the track, a 32 × 32 sprite that follows the computed heading, and the lap timer. The final HUD uses the last and best lap times and checkpoint splits, with a best-lap ghost. |
-| Input sampling | Read both joystick axes and the throttle at 1 kHz | Met | TIM6 triggers a three-channel ADC scan every 1 ms. DMA stores the readings. |
-| Physics update rate | Update at 1 kHz, within 0.5 ms per update, with no missed updates | Met in test | Across 60,000 gameplay updates, the maximum calculation time was **26.59 µs**, with **zero missed updates**. |
-| Responsiveness | Show a visible response within 50 ms in each of 20 trials | Timing unverified | No perceptible delay in more than 20 trials. The estimated average was **27 ms**. Per-trial latency was not recorded. |
-| Vehicle motion | Steer, accelerate, slow to a stop when the throttle is released, and enforce a speed limit in every direction | Met | The joystick turns the car and the throttle controls acceleration. Releasing the throttle slows the car, and pressing the joystick brakes it. The speed limit applies at every heading. |
-| Physics accuracy | Keep position and speed errors within 1% of full scale in one-second straight-line tests | Met in simulation | Full throttle from rest produced **50.050 px** and **99.999 px/s**, compared with **50.000 px** and **100.000 px/s** analytically. Braking from top speed stopped the car after **70.219 px**, compared with **70.313 px** analytically. |
-| Wall collisions | Prevent wall and corner pass-through and cut speed by at least half on impact | Met in playtesting | The MCU tests a 12 × 12-pixel car footprint against wall tiles. A collision restores the last valid position and sets speed to zero. |
-| Lap validation | Record a lap only after all checkpoints and a finish crossing | Met | The game accepts checkpoints in order and checks the direction of each crossing. A valid finish records the lap and returns the car to its starting position. |
-| Lap timer | Display time to 0.1 s and keep error within 0.2 s over 60 s | Display resolution met | The timer advances in 1 ms steps and the HUD displays **0.01 s** increments. Error over 60 s was not quantified in the checkoff report. |
-| Leaderboard | Rank the three fastest laps | Design changed | The final display shows the last and best times. Players race the best-lap ghost and compare checkpoint splits against it. |
+| Feature | Proposal target | Result |
+| --- | --- | --- |
+| VGA display | 640 × 480 at about 60 frames/s | Stable 640 × 480 output at **57.140 Hz**. See [VGA sync timing](#vga-sync-timing). |
+| Graphics | Track, 32 × 32 car with eight headings, lap counter, timer, and top three times | The display shows the track, a 32 × 32 sprite that follows the computed heading, and the lap timer. The final HUD uses the last and best lap times and checkpoint splits, with a best-lap ghost. |
+| Input sampling | Read both joystick axes and the throttle at 1 kHz | TIM6 triggers a three-channel ADC scan every 1 ms. DMA stores the readings. |
+| Physics update rate | Update at 1 kHz, within 0.5 ms per update, with no missed updates | Across 60,000 gameplay updates, the maximum calculation time was **26.59 µs**, with **zero missed updates**. |
+| Responsiveness | Show a visible response within 50 ms in each of 20 trials | No perceptible delay in more than 20 trials. The estimated average was **27 ms**. Per-trial latency was not recorded. |
+| Vehicle motion | Steer, accelerate, slow to a stop when the throttle is released, and enforce a speed limit in every direction | The joystick turns the car and the throttle controls acceleration. Releasing the throttle slows the car, and pressing the joystick brakes it. The speed limit applies at every heading. |
+| Physics accuracy | Keep position and speed errors within 1% of full scale in one-second straight-line tests | Full throttle from rest produced **50.050 px** and **99.999 px/s**, compared with **50.000 px** and **100.000 px/s** analytically. Braking from top speed stopped the car after **70.219 px**, compared with **70.313 px** analytically. |
+| Wall collisions | Prevent wall and corner pass-through and cut speed by at least half on impact | The MCU tests a 12 × 12-pixel car footprint against wall tiles. A collision restores the last valid position and sets speed to zero. |
+| Lap validation | Record a lap only after all checkpoints and a finish crossing | The game accepts checkpoints in order and checks the direction of each crossing. A valid finish records the lap and returns the car to its starting position. |
+| Lap timer | Display time to 0.1 s and keep error within 0.2 s over 60 s | The timer advances in 1 ms steps and the HUD displays **0.01 s** increments. Error over 60 s was not quantified in the checkoff report. |
+| Leaderboard | Rank the three fastest laps | The final display shows the last and best times. Players race the best-lap ghost and compare checkpoint splits against it. |
 
 ## VGA sync timing
 
