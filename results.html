@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Results – DigiKart</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9d2c5e112309f0cb2f77a027217a963c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">DigiKart</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./design.html"> 
+<span class="menu-text">Design</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./results.html" aria-current="page"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./media.html"> 
+<span class="menu-text">Media</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./team.html"> 
+<span class="menu-text">Team</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#gameplay" id="toc-gameplay" class="nav-link active" data-scroll-target="#gameplay">Gameplay</a></li>
+  <li><a href="#specification-tracking" id="toc-specification-tracking" class="nav-link" data-scroll-target="#specification-tracking">Specification tracking</a></li>
+  <li><a href="#mcu-timing-and-vehicle-motion" id="toc-mcu-timing-and-vehicle-motion" class="nav-link" data-scroll-target="#mcu-timing-and-vehicle-motion">MCU timing and vehicle motion</a></li>
+  <li><a href="#fpga-simulation-waveforms" id="toc-fpga-simulation-waveforms" class="nav-link" data-scroll-target="#fpga-simulation-waveforms">FPGA simulation waveforms</a>
+  <ul class="collapse">
+  <li><a href="#pixel-clock-startup" id="toc-pixel-clock-startup" class="nav-link" data-scroll-target="#pixel-clock-startup">Pixel clock startup</a></li>
+  <li><a href="#spi-track-selection" id="toc-spi-track-selection" class="nav-link" data-scroll-target="#spi-track-selection">SPI track selection</a></li>
+  </ul></li>
+  <li><a href="#vga-sync-timing" id="toc-vga-sync-timing" class="nav-link" data-scroll-target="#vga-sync-timing">VGA sync timing</a></li>
+  <li><a href="#fpga-resource-use" id="toc-fpga-resource-use" class="nav-link" data-scroll-target="#fpga-resource-use">FPGA resource use</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Results</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="gameplay" class="level2">
+<h2 class="anchored" data-anchor-id="gameplay">Gameplay</h2>
+<p>During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. <a href="./media.html#demo-video">Watch the gameplay demo</a></p>
+</section>
+<section id="specification-tracking" class="level2">
+<h2 class="anchored" data-anchor-id="specification-tracking">Specification tracking</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Proposal target</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VGA display</td>
+<td>640 × 480 at about 60 frames/s</td>
+<td>Stable 640 × 480 output at <strong>57.140 Hz</strong>. See <a href="#vga-sync-timing">VGA sync timing</a>.</td>
+</tr>
+<tr class="even">
+<td>Graphics</td>
+<td>Draw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times</td>
+<td>The track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below.</td>
+</tr>
+<tr class="odd">
+<td>Input sampling</td>
+<td>Sample both joystick axes and the throttle at 1 kHz</td>
+<td>Every 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings.</td>
+</tr>
+<tr class="even">
+<td>Physics update rate</td>
+<td>Update at 1 kHz, finish each calculation within 0.5 ms, and miss no updates</td>
+<td>Across <strong>60,000 updates</strong>, the longest calculation took <strong>26.59 µs</strong>. No updates were missed.</td>
+</tr>
+<tr class="odd">
+<td>Responsiveness</td>
+<td>Show a visible response within 50 ms in each of 20 trials</td>
+<td>Players perceived no delay in more than 20 trials. Average latency was estimated at <strong>27 ms</strong>. Individual response times were not measured.</td>
+</tr>
+<tr class="even">
+<td>Vehicle motion</td>
+<td>Steer, accelerate, coast to a stop, and enforce a speed limit in every direction</td>
+<td>The joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading.</td>
+</tr>
+<tr class="odd">
+<td>Physics accuracy</td>
+<td>Keep position and speed errors within 1% of full scale in one-second straight-line tests</td>
+<td>From rest, the simulation reached <strong>50.050 px</strong> and <strong>99.999 px/s</strong> (predicted: 50.000 px and 100.000 px/s). Braking from top speed took <strong>70.219 px</strong> (predicted: 70.313 px).</td>
+</tr>
+<tr class="even">
+<td>Wall collisions</td>
+<td>Block travel through walls and corners and reduce speed by at least half on impact</td>
+<td>When the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero.</td>
+</tr>
+<tr class="odd">
+<td>Lap validation</td>
+<td>Count a lap only after all checkpoints and a finish crossing</td>
+<td>The game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position.</td>
+</tr>
+<tr class="even">
+<td>Lap timer</td>
+<td>Display tenths of a second and keep error within 0.2 s over 60 s</td>
+<td>The MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s.</td>
+</tr>
+<tr class="odd">
+<td>Leaderboard</td>
+<td>Rank the three fastest laps</td>
+<td>We chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mcu-timing-and-vehicle-motion" class="level2">
+<h2 class="anchored" data-anchor-id="mcu-timing-and-vehicle-motion">MCU timing and vehicle motion</h2>
+<p>Across 60,000 gameplay updates, the MCU missed zero updates. The slowest physics calculation took <strong>26.59 µs</strong>, about 5.3% of its 500 µs budget. The firmware sends a display update roughly every 16 ms, and the monitor begins a new frame about every 17.5 ms. The physics measurement covers only one part of the delay a player experiences between moving the joystick and seeing the car turn.</p>
+<p>We checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. Both distance errors fell within the 1% target.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Simulation check</th>
+<th style="text-align: right;">Expected</th>
+<th style="text-align: right;">Simulated</th>
+<th style="text-align: right;">Relative error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Distance after one second at full throttle</td>
+<td style="text-align: right;">50.000 px</td>
+<td style="text-align: right;">50.050 px</td>
+<td style="text-align: right;">0.10%</td>
+</tr>
+<tr class="even">
+<td>Speed after one second at full throttle</td>
+<td style="text-align: right;">100.000 px/s</td>
+<td style="text-align: right;">99.999 px/s</td>
+<td style="text-align: right;">0.001%</td>
+</tr>
+<tr class="odd">
+<td>Braking distance</td>
+<td style="text-align: right;">70.313 px</td>
+<td style="text-align: right;">70.219 px</td>
+<td style="text-align: right;">0.13%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fpga-simulation-waveforms" class="level2">
+<h2 class="anchored" data-anchor-id="fpga-simulation-waveforms">FPGA simulation waveforms</h2>
+<p>These Questa captures follow two events in the FPGA top-level testbench, from starting the pixel clock to accepting a track selection. <a href="https://github.com/TheRealAniG/e155-final-project/blob/4ccd30057811103e6ff5e11ef49f04644ff2b9a8/FPGA/tb/tb_fpga_top.sv">Top-level testbench</a></p>
+<section id="pixel-clock-startup" class="level3">
+<h3 class="anchored" data-anchor-id="pixel-clock-startup">Pixel clock startup</h3>
+<p>The PLL doubles the 12 MHz reference clock to produce the 24 MHz pixel clock. The pixel logic stays in reset until the PLL reports lock and two rising pixel-clock edges have passed. The first vertical-blanking pulse then advances the demo car by four pixels.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/pll-startup.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="After pll_locked rises, reset_pix_n goes high to release reset. At the end of the first vblank_tick, demo_x advances from 0x060 to 0x064."><img src="images/pll-startup.png" class="img-fluid figure-img" style="width:100.0%" alt="Questa startup trace showing two pixel-clock cycles per reference cycle, followed by PLL lock, reset release, and a four-pixel position update."></a></p>
+<figcaption>After <code>pll_locked</code> rises, <code>reset_pix_n</code> goes high to release reset. At the end of the first <code>vblank_tick</code>, <code>demo_x</code> advances from 0x060 to 0x064.</figcaption>
+</figure>
+</div>
+</section>
+<section id="spi-track-selection" class="level3">
+<h3 class="anchored" data-anchor-id="spi-track-selection">SPI track selection</h3>
+<p>The testbench sends menu slot 1 over SPI. The last two bytes, <code>0xC6</code> and <code>0x5C</code>, form the packet’s CRC. Once chip select goes high and the received CRC matches the FPGA’s calculation, the receiver accepts the command. The FPGA holds the selection until vertical blanking so the menu highlight can change between frames.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/spi-menu-command.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The calculated and received CRCs both reach 0xC65C. The command_valid pulse is followed by pending_menu_slot changing from 0 to 1."><img src="images/spi-menu-command.png" class="img-fluid figure-img" style="width:100.0%" alt="Questa trace showing the final SPI byte-valid pulses, matching CRC registers, and the pending menu slot updating after chip select rises."></a></p>
+<figcaption>The calculated and received CRCs both reach 0xC65C. The <code>command_valid</code> pulse is followed by <code>pending_menu_slot</code> changing from 0 to 1.</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="vga-sync-timing" class="level2">
+<h2 class="anchored" data-anchor-id="vga-sync-timing">VGA sync timing</h2>
+<p>The FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Dividing the pixel clock by 800 gives the horizontal line rate. Dividing that rate by 525 gives the vertical refresh rate. The scope traces below confirm both values.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Signal</th>
+<th style="text-align: right;">Nominal</th>
+<th style="text-align: right;">Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HSYNC (line rate)</td>
+<td style="text-align: right;">30.00 kHz</td>
+<td style="text-align: right;">29.999 kHz</td>
+</tr>
+<tr class="even">
+<td>VSYNC (frame rate)</td>
+<td style="text-align: right;">57.14 Hz</td>
+<td style="text-align: right;">57.140 Hz</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/hsync-oscilloscope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Horizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz."><img src="images/hsync-oscilloscope.png" class="img-fluid figure-img" style="width:100.0%" alt="Oscilloscope display with repeating active-low horizontal sync pulses and a frequency readout of 29.999 kHz."></a></p>
+<figcaption>Horizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/vsync-oscilloscope.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Vertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz."><img src="images/vsync-oscilloscope.png" class="img-fluid figure-img" style="width:100.0%" alt="Oscilloscope display with repeating active-low vertical sync pulses and a frequency readout of 57.140 Hz."></a></p>
+<figcaption>Vertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz.</figcaption>
+</figure>
+</div>
+</section>
+<section id="fpga-resource-use" class="level2">
+<h2 class="anchored" data-anchor-id="fpga-resource-use">FPGA resource use</h2>
+<p>The Lattice Radiant mapping report for the iCE40UP5K shows that the game used 4,889 of 5,280 four-input lookup tables (93%) and all eight DSP blocks. It used 2,049 of 5,280 slice registers, 10 of 30 embedded block RAMs, and one of four single-port RAM blocks. The routed design met its 24 MHz pixel-clock constraint with a reported minimum period of 41.422 ns against a 41.666 ns budget.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

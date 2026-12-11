@@ -1,0 +1,177 @@
+[
+  {
+    "objectID": "team.html",
+    "href": "team.html",
+    "title": "About the Team",
+    "section": "",
+    "text": "Anirudh studies engineering at Harvey Mudd College. He found Microprocessor Systems his most challenging and rewarding course at Mudd. Building DigiKart taught him how embedded software and digital hardware work together, and he looks forward to applying those skills in his career.\nAnirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In his free time, he enjoys tennis, movies and TV shows, music, and trying new foods.\nGitHub LinkedIn\n\n\n\n\nThiven Anderson is a senior engineering major at Harvey Mudd College. He is particularly interested in embedded systems, electrical design, and controls. He enjoys building things that bring hardware and software together. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.\nGitHub LinkedIn"
+  },
+  {
+    "objectID": "team.html#anirudh-gupta",
+    "href": "team.html#anirudh-gupta",
+    "title": "About the Team",
+    "section": "",
+    "text": "Anirudh studies engineering at Harvey Mudd College. He found Microprocessor Systems his most challenging and rewarding course at Mudd. Building DigiKart taught him how embedded software and digital hardware work together, and he looks forward to applying those skills in his career.\nAnirudh played for the Claremont-Mudd-Scripps men’s tennis team and spent several summers interning in aerospace. In his free time, he enjoys tennis, movies and TV shows, music, and trying new foods.\nGitHub LinkedIn"
+  },
+  {
+    "objectID": "team.html#thiven-anderson",
+    "href": "team.html#thiven-anderson",
+    "title": "About the Team",
+    "section": "",
+    "text": "Thiven Anderson is a senior engineering major at Harvey Mudd College. He is particularly interested in embedded systems, electrical design, and controls. He enjoys building things that bring hardware and software together. Outside of engineering, he enjoys basketball, music, and playing racing and sports games against his friends.\nGitHub LinkedIn"
+  },
+  {
+    "objectID": "team.html#acknowledgments",
+    "href": "team.html#acknowledgments",
+    "title": "About the Team",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nWe’d like to thank Professors Spencer and Brake for their guidance and encouragement throughout the course. We’re grateful to Xavier Walter and Jacob Staimpel for helping us along the way, and to our TAs and fellow classmates for their support throughout the semester."
+  },
+  {
+    "objectID": "media.html",
+    "href": "media.html",
+    "title": "Media",
+    "section": "",
+    "text": "Open the demo in Google Drive"
+  },
+  {
+    "objectID": "media.html#demo-video",
+    "href": "media.html#demo-video",
+    "title": "Media",
+    "section": "",
+    "text": "Open the demo in Google Drive"
+  },
+  {
+    "objectID": "media.html#finished-game",
+    "href": "media.html#finished-game",
+    "title": "Media",
+    "section": "Finished game",
+    "text": "Finished game\n\n\n\nOverall setup — the track selector on the VGA monitor, with the controller and electronics on the bench.\n\n\n\n\n\n\nHardware — the development board, breadboard, and VGA connection.\n\n\n\n\n\nControl box — thumb throttle on the left and steering joystick on the right.\n\n\n\n\n\nHome screen — Stepped is highlighted in the track selector.\n\n\n\n\n\nHairpin\n\n\n\n\n\nStepped\n\n\n\n\n\nChicane"
+  },
+  {
+    "objectID": "design.html",
+    "href": "design.html",
+    "title": "Design",
+    "section": "",
+    "text": "The STM32 calculates what happens on the track. The FPGA turns that game state into a picture, drawing each pixel as the monitor scans across the screen. Browse the firmware and FPGA source"
+  },
+  {
+    "objectID": "design.html#system-block-diagram",
+    "href": "design.html#system-block-diagram",
+    "title": "Design",
+    "section": "System block diagram",
+    "text": "System block diagram\n\n\n\nSystem block diagram showing the signal path from the player controls to the VGA monitor."
+  },
+  {
+    "objectID": "design.html#mcu-design-overview",
+    "href": "design.html#mcu-design-overview",
+    "title": "Design",
+    "section": "MCU design overview",
+    "text": "MCU design overview\nThe STM32 runs the game state machine. On the title screen, the joystick moves the track selection, SW2 confirms a selection, and SW3 returns to the selector during play. During a race, the firmware reads the controls and updates steering, acceleration, and braking every 1 ms. Track tiles set speed limits for different surfaces, and the collision check stops the car at walls. Game loop · Vehicle physics\nCrossing the start/finish line in the course direction starts the lap timer. The firmware accepts checkpoints in order and records the lap at the next valid finish crossing. It compares checkpoint times with the best lap and records the car’s position and heading so that later attempts can show a ghost of the fastest lap. Track and checkpoint definitions · Ghost recording and replay\nThe MCU uploads the chosen track as an 80 × 60 grid of 8 × 8-pixel tiles, along with its start position and checkpoint geometry. The 2.5 MHz SPI link uses A6 packets with CRC-16 and A7 replies for upload status. During gameplay, the MCU sends a 48-byte display payload roughly every 16 ms with the player and ghost poses, lap times, and split information. Packet encoder · Map transfer"
+  },
+  {
+    "objectID": "design.html#fpga-design-overview",
+    "href": "design.html#fpga-design-overview",
+    "title": "Design",
+    "section": "FPGA design overview",
+    "text": "FPGA design overview\nThe iCE40UP5K receives SPI packets, checks their CRC, and stores uploaded track tiles in on-chip RAM. The map controller verifies the stored tiles before making the map available to the renderer. The display state changes at vertical blanking so the track and car positions stay consistent across each frame. SPI receiver · Map upload controller\nThe VGA timing logic uses a 24 MHz pixel clock to scan an 800 × 525 frame with a 640 × 480 visible region. At each visible pixel, the scene renderer combines the track, checkpoint markings, and rotated player and ghost sprites. The heads-up display adds the track menu or race timing. The top-level module delays the sync signals to match the four-stage rendering pipeline and sends four bits per RGB channel to the external VGA resistor DAC. Scene renderer · HUD · FPGA top level\n\nFPGA top-level diagram\n\n\n\nFPGA top-level diagram showing the SPI receiver, display state, raster timing, and VGA output."
+  },
+  {
+    "objectID": "design.html#hardware-schematic",
+    "href": "design.html#hardware-schematic",
+    "title": "Design",
+    "section": "Hardware schematic",
+    "text": "Hardware schematic\n\n\n\nDigiKart hardware schematic showing the controller inputs and VGA output circuitry.\n\n\nThe schematic shows the off-board wiring. The MCU and FPGA connect through the E155 development board. Development board schematic (PDF)"
+  },
+  {
+    "objectID": "design.html#new-hardware",
+    "href": "design.html#new-hardware",
+    "title": "Design",
+    "section": "New hardware",
+    "text": "New hardware\nPlayer controls. A two-axis analog joystick and a thumb throttle are mounted in the control box. The joystick’s horizontal axis steers the car and selects tracks from the menu. Pressing the joystick closes an active-low brake switch. The thumb throttle sets acceleration. A resistor divider scales the throttle signal before it reaches the STM32, and a 1 µF capacitor filters the ADC input.\nSTM32 acquisition peripherals. TIM6 triggers a 12-bit ADC1 scan at 1 kHz. Each scan samples both joystick axes and the throttle. DMA transfers the three results into a circular buffer, which the firmware reads as it updates the car at 1 ms intervals.\nFPGA and VGA interface. The FPGA uses an on-chip PLL to generate a 24 MHz pixel clock and on-chip single-port RAM (SPRAM) to store the selected track’s tiles. Custom VGA timing, graphics, and text logic produce the 640 × 480 display. A four-bit resistor DAC on each RGB channel converts the FPGA’s digital color outputs to analog VGA levels. Horizontal and vertical sync run on separate pins of the DE-15 connector."
+  },
+  {
+    "objectID": "design.html#bill-of-materials",
+    "href": "design.html#bill-of-materials",
+    "title": "Design",
+    "section": "Bill of materials",
+    "text": "Bill of materials\nThe proposal estimated $22.45 in new purchases, before tax and shipping. The MCU and FPGA were already available. The monitor, cable, and miscellaneous electronics came from the stockroom, and the enclosure and mounting materials were fabricated or sourced from available supplies.\n\n\n\n\n\n\n\n\n\n\nComponent\nQty.\nPurpose\nCost (USD)\n\n\n\n\nSTM32L432KC microcontroller\n1\nSamples controls and runs vehicle physics and lap timing\n$0.00\n\n\niCE40UP5K FPGA\n1\nRenders the game and generates VGA timing\n$0.00\n\n\nVGA monitor\n1\nDisplays the game\n$0.00\n\n\nAnalog joystick\n1\nSteers the car and selects tracks\n$5.95\n\n\nThumb throttle\n1\nControls acceleration\n$12.00\n\n\nDE-15 VGA connector\n1\nConnects the VGA output circuit to the monitor cable\n$4.50\n\n\nVGA cable\n1\nCarries RGB and sync signals to the monitor\n$0.00\n\n\nMiscellaneous electronic components\nAs needed\nResistor DAC, input conditioning, and wiring\n$0.00\n\n\nEnclosure and mounting materials\nAs needed\nMount and house the controls\n$0.00"
+  },
+  {
+    "objectID": "design.html#references",
+    "href": "design.html#references",
+    "title": "Design",
+    "section": "References",
+    "text": "References\n\nHarvey Mudd College. E155 Microprocessors course website."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "DigiKart",
+    "section": "",
+    "text": "DigiKart is a 2D time-trial racing game developed by Anirudh Gupta and Thiven Anderson for the E155 Microprocessors course final project. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.\nWatch the demo Explore the design"
+  },
+  {
+    "objectID": "index.html#abstract",
+    "href": "index.html#abstract",
+    "title": "DigiKart",
+    "section": "",
+    "text": "DigiKart is a 2D time-trial racing game developed by Anirudh Gupta and Thiven Anderson for the E155 Microprocessors course final project. Players steer with a joystick, control speed with an analog throttle, and race their fastest lap’s ghost on one of three tracks. An STM32L432KC microcontroller reads the controls, simulates vehicle motion, and times each lap. It sends track and race data over SPI to an iCE40UP5K FPGA, which renders the game on a 640 × 480 VGA display.\nWatch the demo Explore the design"
+  },
+  {
+    "objectID": "index.html#how-to-play",
+    "href": "index.html#how-to-play",
+    "title": "DigiKart",
+    "section": "How to play",
+    "text": "How to play\n\nChoose a track. Move the joystick left or right to select Hairpin, Stepped, or Chicane. Press SW2 to load the track.\nDrive a lap. Squeeze the throttle to accelerate, steer with the joystick, and press the joystick to brake. Cross the checkered line to start the timer, pass the striped checkpoints in order, then cross the finish in the race direction.\nRace your ghost. On the next lap, the ghost replays your fastest run. Checkpoint splits show how far ahead or behind you are. Press SW2 to retry or SW3 to choose another track."
+  },
+  {
+    "objectID": "results.html",
+    "href": "results.html",
+    "title": "Results",
+    "section": "",
+    "text": "During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. Watch the gameplay demo"
+  },
+  {
+    "objectID": "results.html#gameplay",
+    "href": "results.html#gameplay",
+    "title": "Results",
+    "section": "",
+    "text": "During checkoff, players completed timed laps on all three tracks. Steering, throttle, and braking felt responsive, and the VGA image stayed stable throughout play. A lap counted only after the player passed every checkpoint in order and crossed the finish in the race direction. Finishing returned the car to the start. On the next attempt, players could race their fastest lap’s ghost and see time gained or lost at each checkpoint. Watch the gameplay demo"
+  },
+  {
+    "objectID": "results.html#specification-tracking",
+    "href": "results.html#specification-tracking",
+    "title": "Results",
+    "section": "Specification tracking",
+    "text": "Specification tracking\n\n\n\nFeature\nProposal target\nResult\n\n\n\n\nVGA display\n640 × 480 at about 60 frames/s\nStable 640 × 480 output at 57.140 Hz. See VGA sync timing.\n\n\nGraphics\nDraw the track, a 32 × 32 car with eight headings, a lap counter, a timer, and the top three times\nThe track, rotating 32 × 32 sprite, and timer appear during play. The final HUD omits the lap counter. See the leaderboard result below.\n\n\nInput sampling\nSample both joystick axes and the throttle at 1 kHz\nEvery 1 ms, TIM6 triggers an ADC scan and DMA stores all three readings.\n\n\nPhysics update rate\nUpdate at 1 kHz, finish each calculation within 0.5 ms, and miss no updates\nAcross 60,000 updates, the longest calculation took 26.59 µs. No updates were missed.\n\n\nResponsiveness\nShow a visible response within 50 ms in each of 20 trials\nPlayers perceived no delay in more than 20 trials. Average latency was estimated at 27 ms. Individual response times were not measured.\n\n\nVehicle motion\nSteer, accelerate, coast to a stop, and enforce a speed limit in every direction\nThe joystick steers and brakes. The throttle controls acceleration. Releasing it slows the car to a stop, and the speed limit holds at every heading.\n\n\nPhysics accuracy\nKeep position and speed errors within 1% of full scale in one-second straight-line tests\nFrom rest, the simulation reached 50.050 px and 99.999 px/s (predicted: 50.000 px and 100.000 px/s). Braking from top speed took 70.219 px (predicted: 70.313 px).\n\n\nWall collisions\nBlock travel through walls and corners and reduce speed by at least half on impact\nWhen the car’s 12 × 12-pixel collision area hits a wall, the MCU restores its last valid position and sets its speed to zero.\n\n\nLap validation\nCount a lap only after all checkpoints and a finish crossing\nThe game checks crossing order and direction. A valid finish records the lap and returns the car to its starting position.\n\n\nLap timer\nDisplay tenths of a second and keep error within 0.2 s over 60 s\nThe MCU counts milliseconds and the HUD displays hundredths of a second. The checkoff did not quantify drift over 60 s.\n\n\nLeaderboard\nRank the three fastest laps\nWe chose a single-lap time trial. The HUD shows the last and best times, and the fastest lap supplies the ghost and reference splits."
+  },
+  {
+    "objectID": "results.html#mcu-timing-and-vehicle-motion",
+    "href": "results.html#mcu-timing-and-vehicle-motion",
+    "title": "Results",
+    "section": "MCU timing and vehicle motion",
+    "text": "MCU timing and vehicle motion\nAcross 60,000 gameplay updates, the MCU missed zero updates. The slowest physics calculation took 26.59 µs, about 5.3% of its 500 µs budget. The firmware sends a display update roughly every 16 ms, and the monitor begins a new frame about every 17.5 ms. The physics measurement covers only one part of the delay a player experiences between moving the joystick and seeing the car turn.\nWe checked straight-line motion against the analytical solution. After one second at full throttle from rest, the simulated car traveled 0.050 pixels farther than predicted. In the braking test, it stopped 0.094 pixels short of the predicted distance. Both distance errors fell within the 1% target.\n\n\n\n\n\n\n\n\n\nSimulation check\nExpected\nSimulated\nRelative error\n\n\n\n\nDistance after one second at full throttle\n50.000 px\n50.050 px\n0.10%\n\n\nSpeed after one second at full throttle\n100.000 px/s\n99.999 px/s\n0.001%\n\n\nBraking distance\n70.313 px\n70.219 px\n0.13%"
+  },
+  {
+    "objectID": "results.html#fpga-simulation-waveforms",
+    "href": "results.html#fpga-simulation-waveforms",
+    "title": "Results",
+    "section": "FPGA simulation waveforms",
+    "text": "FPGA simulation waveforms\nThese Questa captures follow two events in the FPGA top-level testbench, from starting the pixel clock to accepting a track selection. Top-level testbench\n\nPixel clock startup\nThe PLL doubles the 12 MHz reference clock to produce the 24 MHz pixel clock. The pixel logic stays in reset until the PLL reports lock and two rising pixel-clock edges have passed. The first vertical-blanking pulse then advances the demo car by four pixels.\n\n\n\nAfter pll_locked rises, reset_pix_n goes high to release reset. At the end of the first vblank_tick, demo_x advances from 0x060 to 0x064.\n\n\n\n\nSPI track selection\nThe testbench sends menu slot 1 over SPI. The last two bytes, 0xC6 and 0x5C, form the packet’s CRC. Once chip select goes high and the received CRC matches the FPGA’s calculation, the receiver accepts the command. The FPGA holds the selection until vertical blanking so the menu highlight can change between frames.\n\n\n\nThe calculated and received CRCs both reach 0xC65C. The command_valid pulse is followed by pending_menu_slot changing from 0 to 1."
+  },
+  {
+    "objectID": "results.html#vga-sync-timing",
+    "href": "results.html#vga-sync-timing",
+    "title": "Results",
+    "section": "VGA sync timing",
+    "text": "VGA sync timing\nThe FPGA uses a 24 MHz pixel clock, 800 clocks per line, and 525 lines per frame. Dividing the pixel clock by 800 gives the horizontal line rate. Dividing that rate by 525 gives the vertical refresh rate. The scope traces below confirm both values.\n\n\n\nSignal\nNominal\nMeasured\n\n\n\n\nHSYNC (line rate)\n30.00 kHz\n29.999 kHz\n\n\nVSYNC (frame rate)\n57.14 Hz\n57.140 Hz\n\n\n\n\n\n\nHorizontal sync (HSYNC). Each pulse marks one scan line. The scope measured 29.999 kHz.\n\n\n\n\n\nVertical sync (VSYNC). Each pulse marks one frame. The scope measured 57.140 Hz."
+  },
+  {
+    "objectID": "results.html#fpga-resource-use",
+    "href": "results.html#fpga-resource-use",
+    "title": "Results",
+    "section": "FPGA resource use",
+    "text": "FPGA resource use\nThe Lattice Radiant mapping report for the iCE40UP5K shows that the game used 4,889 of 5,280 four-input lookup tables (93%) and all eight DSP blocks. It used 2,049 of 5,280 slice registers, 10 of 30 embedded block RAMs, and one of four single-port RAM blocks. The routed design met its 24 MHz pixel-clock constraint with a reported minimum period of 41.422 ns against a 41.666 ns budget."
+  }
+]
