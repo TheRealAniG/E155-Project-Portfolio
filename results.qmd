@@ -4,6 +4,19 @@ title: "Results"
 
 ## VGA sync timing
 
-The FPGA uses a 24 MHz pixel clock, with 800 pixel clocks per line and 525 lines per frame. That gives a nominal **HSYNC frequency of 30.00 kHz** and a nominal **VSYNC frequency of 57.14 Hz**. The oscilloscope measured HSYNC at **29.999 kHz**, consistent with the configured line rate.
+The FPGA uses a 24 MHz pixel clock, with 800 pixel clocks per line and 525 lines per frame. The nominal frequencies below come from dividing the pixel clock by the total clocks per line and per frame.
+
+| Signal | Nominal frequency | Oscilloscope measurement |
+| --- | ---: | ---: |
+| HSYNC (horizontal line rate) | 30.00 kHz | 29.999 kHz |
+| VSYNC (vertical frame rate) | 57.14 Hz | 57.140 Hz |
+
+Both measurements agree with the configured VGA timing.
+
+### HSYNC
 
 ![HSYNC oscilloscope capture showing a measured frequency of 29.999 kHz.](images/hsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low horizontal sync pulses and a frequency readout of 29.999 kHz."}
+
+### VSYNC
+
+![VSYNC oscilloscope capture showing a measured frequency of 57.140 Hz.](images/vsync-oscilloscope.png){width="100%" fig-alt="Oscilloscope display with repeating active-low vertical sync pulses and a frequency readout of 57.140 Hz."}
