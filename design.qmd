@@ -16,6 +16,14 @@ title: "Design"
 
 ![DigiKart hardware schematic showing the controller inputs and VGA output circuitry.](images/hardware-schematic.webp){width="100%" style="background-color: white" fig-alt="Wiring diagram for the STM32 thumb throttle and joystick inputs, and the FPGA resistor networks and sync signals to the DE-15 VGA connector."}
 
+## New hardware
+
+**Player controls.** A two-axis analog joystick and a thumb throttle are mounted in the control box. The joystick’s horizontal axis steers the car and selects tracks from the menu. Pressing the joystick closes an active-low brake switch. The thumb throttle sets acceleration. A resistor divider scales the throttle signal before it reaches the STM32, and a 1 µF capacitor filters the ADC input.
+
+**STM32 acquisition peripherals.** TIM6 triggers a 12-bit ADC1 scan at 1 kHz. Each scan samples both joystick axes and the throttle. DMA transfers the three results into a circular buffer, which the firmware reads as it updates the car at 1 ms intervals.
+
+**FPGA and VGA interface.** The FPGA uses an on-chip PLL to generate a 24 MHz pixel clock and on-chip single-port RAM (SPRAM) to store the selected track’s tiles. Custom VGA timing, graphics, and text logic produce the 640 × 480 display. A four-bit resistor DAC on each RGB channel converts the FPGA’s digital color outputs to analog VGA levels. Horizontal and vertical sync run on separate pins of the DE-15 connector.
+
 ## Bill of materials
 
 The proposal estimated **\$22.45 in new purchases**, before tax and shipping. The MCU and FPGA were already available. The monitor, cable, and miscellaneous electronics came from the stockroom, and the enclosure and mounting materials were fabricated or sourced from available supplies.
