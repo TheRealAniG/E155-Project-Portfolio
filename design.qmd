@@ -16,6 +16,22 @@ title: "Design"
 
 ![DigiKart hardware schematic showing the controller inputs and VGA output circuitry.](images/hardware-schematic.webp){width="100%" style="background-color: white" fig-alt="Wiring diagram for the STM32 thumb throttle and joystick inputs, and the FPGA resistor networks and sync signals to the DE-15 VGA connector."}
 
+## Bill of materials
+
+The proposal estimated **\$22.45 in new purchases**, before tax and shipping. The MCU and FPGA were already available. The monitor, cable, and miscellaneous electronics came from the stockroom, and the enclosure and mounting materials were fabricated or sourced from available supplies.
+
+| Component | Quantity | Purpose | Estimated cost (USD) |
+| --- | :---: | --- | ---: |
+| STM32L432KC microcontroller | 1 | Samples controls and runs vehicle physics and lap timing | \$0.00 |
+| iCE40UP5K FPGA | 1 | Renders the game and generates VGA timing | \$0.00 |
+| VGA monitor | 1 | Displays the game | \$0.00 |
+| Analog joystick | 1 | Steers the car and selects tracks | \$5.95 |
+| Thumb throttle | 1 | Controls acceleration | \$12.00 |
+| DE-15 VGA connector | 1 | Connects the VGA output circuit to the monitor cable | \$4.50 |
+| VGA cable | 1 | Carries RGB and sync signals to the monitor | \$0.00 |
+| Miscellaneous electronic components | As needed | Resistor DAC, input conditioning, and wiring | \$0.00 |
+| Enclosure and mounting materials | As needed | Mount and house the controls | \$0.00 |
+
 ## References
 
 - Harvey Mudd College. [E155 Microprocessors course website](https://hmc-e155.github.io/).
